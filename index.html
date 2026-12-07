@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Mental Health Score Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>How does social media usage relate to student mental health?</h1>
+    <p>Enter a student's habits and the model estimates a mental health score from 0 to 10.</p>
+  </header>
+
+  <main class="layout">
+    <form id="form" class="panel" novalidate>
+
+      <fieldset>
+        <legend>About the student</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" value="20" required>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option>Australia</option>
+              <option>Austria</option>
+              <option>Bangladesh</option>
+              <option>Belgium</option>
+              <option>Brazil</option>
+              <option>Canada</option>
+              <option>Chile</option>
+              <option>China</option>
+              <option>Colombia</option>
+              <option>Denmark</option>
+              <option>Egypt</option>
+              <option>Finland</option>
+              <option>France</option>
+              <option>Germany</option>
+              <option>Ghana</option>
+              <option>Greece</option>
+              <option>Hong Kong</option>
+              <option selected>India</option>
+              <option>Indonesia</option>
+              <option>Iran</option>
+              <option>Ireland</option>
+              <option>Israel</option>
+              <option>Italy</option>
+              <option>Japan</option>
+              <option>Kenya</option>
+              <option>Malaysia</option>
+              <option>Mexico</option>
+              <option>Nepal</option>
+              <option>Netherlands</option>
+              <option>New Zealand</option>
+              <option>Nigeria</option>
+              <option>Norway</option>
+              <option>Pakistan</option>
+              <option>Peru</option>
+              <option>Philippines</option>
+              <option>Poland</option>
+              <option>Portugal</option>
+              <option>Russia</option>
+              <option>Saudi Arabia</option>
+              <option>Singapore</option>
+              <option>South Africa</option>
+              <option>South Korea</option>
+              <option>Spain</option>
+              <option>Sri Lanka</option>
+              <option>Sweden</option>
+              <option>Switzerland</option>
+              <option>Taiwan</option>
+              <option>Thailand</option>
+              <option>Turkey</option>
+              <option>UAE</option>
+              <option>UK</option>
+              <option>Ukraine</option>
+              <option>USA</option>
+              <option>Vietnam</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Gender</span>
+          <div class="seg" role="radiogroup" aria-label="Gender">
+            <label><input type="radio" name="gender" value="Male" checked><span>Male</span></label>
+            <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Academic level</span>
+          <div class="seg" role="radiogroup" aria-label="Academic level">
+            <label><input type="radio" name="academic_level" value="High School"><span>High School</span></label>
+            <label><input type="radio" name="academic_level" value="Undergraduate" checked><span>Undergraduate</span></label>
+            <label><input type="radio" name="academic_level" value="Graduate"><span>Graduate</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Social media habits</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="platform">Most used platform</label>
+            <select id="platform" name="most_used_platform">
+              <option>Instagram</option><option>Facebook</option><option>LinkedIn</option>
+              <option>Snapchat</option><option>Twitter</option><option>YouTube</option>
+              <option>TikTok</option><option>WhatsApp</option><option>WeChat</option>
+              <option>LINE</option><option>KakaoTalk</option><option>VKontakte</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="unlocks">Phone unlocks per day</label>
+            <input type="number" id="unlocks" name="daily_unlocks" min="0" max="10000" value="80" required>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Main purpose</span>
+          <div class="seg" role="radiogroup" aria-label="Purpose of use">
+            <label><input type="radio" name="purpose_of_use" value="Entertainment" checked><span>Entertainment</span></label>
+            <label><input type="radio" name="purpose_of_use" value="Networking"><span>Networking</span></label>
+            <label><input type="radio" name="purpose_of_use" value="Education"><span>Education</span></label>
+            <label><input type="radio" name="purpose_of_use" value="News"><span>News</span></label>
+          </div>
+        </div>
+        <div class="field range">
+          <label for="usage">Daily social media use <output for="usage">4 h</output></label>
+          <input type="range" id="usage" name="avg_daily_usage_hours" min="0" max="24" step="0.5" value="4">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Daily routine</legend>
+        <div class="field range">
+          <label for="sleep">Sleep per night <output for="sleep">7 h</output></label>
+          <input type="range" id="sleep" name="sleep_hours_per_night" min="0" max="24" step="0.5" value="7">
+        </div>
+        <div class="field range">
+          <label for="study">Study time <output for="study">3 h</output></label>
+          <input type="range" id="study" name="study_hours" min="0" max="24" step="0.5" value="3">
+        </div>
+        <div class="field range">
+          <label for="activity">Physical activity <output for="activity">1 h</output></label>
+          <input type="range" id="activity" name="physical_activity_hours" min="0" max="24" step="0.5" value="1">
+        </div>
+        <div class="field">
+          <span class="label">Stress level</span>
+          <div class="seg stress" role="radiogroup" aria-label="Stress level">
+            <label><input type="radio" name="stress_level" value="Low"><span>Low</span></label>
+            <label><input type="radio" name="stress_level" value="Medium" checked><span>Medium</span></label>
+            <label><input type="radio" name="stress_level" value="High"><span>High</span></label>
+            <label><input type="radio" name="stress_level" value="Very High"><span>Very high</span></label>
+          </div>
+        </div>
+        <p id="hoursWarn" class="warn" hidden>Sleep, study, activity and social media add up to more than 24 hours a day.</p>
+      </fieldset>
+
+      <button type="submit" id="submit" class="primary"><span class="btn-text">Predict score</span><span class="spinner" aria-hidden="true"></span></button>
+    </form>
+
+    <aside class="result" aria-live="polite">
+      <div class="result-inner" id="result" data-state="idle">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="52"/>
+            <circle class="bar" id="bar" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="gauge-num"><strong id="score">–</strong><span>out of 10</span></div>
+        </div>
+        <h2 id="band">Your result appears here</h2>
+        <p id="msg">Fill in the form and press Predict score.</p>
+        <ul id="facts" class="facts" hidden></ul>
+        <p id="error" class="error" role="alert" hidden></p>
+        <p class="note">An estimate from a statistical model trained on survey data. It is not a clinical assessment.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
