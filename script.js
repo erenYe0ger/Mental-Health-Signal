@@ -1,5 +1,5 @@
 // Change this to your deployed FastAPI URL when you host the backend.
-const API_URL = "http://localhost:8000";
+const API_URL = "https://mental-health-signal-uwmt.onrender.com";
 
 const form = document.getElementById("form");
 const submitBtn = document.getElementById("submit");
